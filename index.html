@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🔐 Мой VPN</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0A0E15;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+            color: white;
+        }
+        .card {
+            max-width: 380px;
+            width: 100%;
+            background: #131C26;
+            border-radius: 36px;
+            padding: 28px 20px 32px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid #2A3A4A;
+        }
+
+        /* Заголовок */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .shield {
+            background: #1DB969;
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .sub {
+            color: #6A8AA0;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        /* Большая кнопка */
+        .connect-btn {
+            width: 100%;
+            background: #1A2A3A;
+            border: 2px solid #2E4A62;
+            border-radius: 100px;
+            padding: 22px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #9AB8D0;
+            margin: 16px 0 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .connect-btn.on {
+            background: #1DB969;
+            border-color: #3EE8A0;
+            color: white;
+            box-shadow: 0 10px 25px rgba(29,185,105,0.3);
+        }
+
+        /* Статус */
+        .status-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            color: #7F9AB0;
+            font-size: 14px;
+        }
+
+        /* Список серверов */
+        .section-title {
+            color: #5A7E9A;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .server-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .server {
+            background: #0E1822;
+            border-radius: 24px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 2px solid #1E3040;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .server.active {
+            border-color: #1DB969;
+            background: #112E28;
+        }
+        .flag {
+            font-size: 36px;
+            width: 48px;
+            text-align: center;
+        }
+        .info {
+            flex: 1;
+        }
+        .name {
+            font-weight: 650;
+            font-size: 17px;
+        }
+        .ping {
+            font-size: 13px;
+            color: #6A8AA0;
+            margin-top: 4px;
+        }
+        .check {
+            color: #1DB969;
+            font-size: 24px;
+            opacity: 0.8;
+        }
+
+        /* Футер */
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            color: #4A6A84;
+            font-size: 12px;
+        }
+        .tag {
+            color: #1DB969;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    
+    <!-- Шапка -->
+    <div class="header">
+        <div class="shield">🛡️</div>
+        <div>
+            <h1>Мой VPN</h1>
+            <div class="sub">Личный · Безлимит</div>
+        </div>
+    </div>
+
+    <!-- Кнопка подключения -->
+    <div id="connectBtn" class="connect-btn" onclick="toggleConnection()">
+        🔴 НАЖМИ ДЛЯ ПОДКЛЮЧЕНИЯ
+    </div>
+
+    <!-- Строка статуса -->
+    <div class="status-row">
+        <span id="ipDisplay">IP: 95.xxx.xxx.xxx</span>
+        <span>🔒 Шифрование: REALITY</span>
+    </div>
+
+    <!-- Сервера (только нужные + флаги) -->
+    <div class="section-title">🌍 ВЫБОР СТРАНЫ</div>
+    <div class="server-list">
+        
+        <!-- Нидерланды -->
+        <div class="server active" data-srv="nl" onclick="selectServer(this)">
+            <div class="flag">🇳🇱</div>
+            <div class="info">
+                <div class="name">Нидерланды</div>
+                <div class="ping">📡 42 мс · 1 Гбит/с</div>
+            </div>
+            <div class="check">✓</div>
+        </div>
+        
+        <!-- Германия -->
+        <div class="server" data-srv="de" onclick="selectServer(this)">
+            <div class="flag">🇩🇪</div>
+            <div class="info">
+                <div class="name">Германия</div>
+                <div class="ping">📡 58 мс · 1 Гбит/с</div>
+            </div>
+            <div class="check">✓</div>
+        </div>
+        
+        <!-- ОАЭ -->
+        <div class="server" data-srv="ae" onclick="selectServer(this)">
+            <div class="flag">🇦🇪</div>
+            <div class="info">
+                <div class="name">ОАЭ · Дубай</div>
+                <div class="ping">📡 112 мс · 1 Гбит/с</div>
+            </div>
+            <div class="check">✓</div>
+        </div>
+        
+        <!-- Эстония -->
+        <div class="server" data-srv="ee" onclick="selectServer(this)">
+            <div class="flag">🇪🇪</div>
+            <div class="info">
+                <div class="name">Эстония</div>
+                <div class="ping">📡 31 мс · 1 Гбит/с</div>
+            </div>
+            <div class="check">✓</div>
+        </div>
+        
+    </div>
+
+    <!-- Подпись -->
+    <div class="footer">
+        <span class="tag">●</span> Только ты · Никаких лимитов <span class="tag">●</span>
+    </div>
+</div>
+
+<script>
+    let connected = false;
+    let currentServer = 'nl';
+    const btn = document.getElementById('connectBtn');
+    const ipSpan = document.getElementById('ipDisplay');
+    
+    const countryNames = {
+        'nl': '🇳🇱 Нидерланды',
+        'de': '🇩🇪 Германия',
+        'ae': '🇦🇪 ОАЭ',
+        'ee': '🇪🇪 Эстония'
+    };
+    
+    const fakeIPs = {
+        'nl': '45.88.221.15',
+        'de': '159.69.112.8',
+        'ae': '5.253.31.29',
+        'ee': '84.201.143.252'
+    };
+    
+    // Выбор сервера
+    window.selectServer = function(el) {
+        currentServer = el.dataset.srv;
+        
+        // Подсветка активного
+        document.querySelectorAll('.server').forEach(s => {
+            s.classList.remove('active');
+            s.querySelector('.check').style.opacity = '0.25';
+        });
+        el.classList.add('active');
+        el.querySelector('.check').style.opacity = '1';
+        
+        // Если подключены - меняем IP и надпись
+        if (connected) {
+            ipSpan.textContent = `IP: ${fakeIPs[currentServer]}`;
+            btn.textContent = `🟢 ПОДКЛЮЧЕНО · ${countryNames[currentServer]}`;
+        }
+    };
+    
+    // Кнопка ВКЛ/ВЫКЛ
+    window.toggleConnection = function() {
+        connected = !connected;
+        
+        if (connected) {
+            btn.textContent = `🟢 ПОДКЛЮЧЕНО · ${countryNames[currentServer]}`;
+            btn.classList.add('on');
+            ipSpan.textContent = `IP: ${fakeIPs[currentServer]}`;
+        } else {
+            btn.textContent = `🔴 НАЖМИ ДЛЯ ПОДКЛЮЧЕНИЯ`;
+            btn.classList.remove('on');
+            ipSpan.textContent = `IP: 95.xxx.xxx.xxx`;
+        }
+    };
+    
+    // Инициализация: прозрачность галочек у неактивных
+    document.querySelectorAll('.server').forEach(s => {
+        if (!s.classList.contains('active')) {
+            s.querySelector('.check').style.opacity = '0.25';
+        }
+    });
+</script>
+</body>
+</html>
